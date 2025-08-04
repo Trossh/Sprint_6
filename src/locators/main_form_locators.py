@@ -1,0 +1,28 @@
+from selenium.webdriver.common.by import By
+
+
+class LocatorsMainForm:
+    TOP_ORDER_BUTTON = (By.XPATH, "//button[@class='Button_Button__ra12g']")
+    BOTTOM_ORDER_BUTTON = (By.CSS_SELECTOR, "button.Button_Button__ra12g.Button_UltraBig__UU3Lp")
+    SCOOTER_LOGO = (By.XPATH, "//img[@alt='Scooter']")
+    YANDEX_LOGO = (By.XPATH, "//img[@alt='Yandex']")
+    QUESTIONS_BLOCK = (By.CLASS_NAME, "Home_FourPart__1uthg")
+    QUESTION_ITEMS = (By.XPATH, "//div[@class='question-item']")
+    ANSWER_CONTENTS = (By.XPATH, "//div[@class='answer-content']")
+    QUESTION_FIRST = (By.ID, "accordion__heading-0")
+    QUESTION_SECOND = (By.ID, "accordion__heading-1")
+    QUESTION_THIRD = (By.ID, "accordion__heading-2")
+    QUESTION_FOURTH = (By.ID, "accordion__heading-3")
+    QUESTION_FIFTH = (By.ID, "accordion__heading-4")
+    QUESTION_SIXTH = (By.ID, "accordion__heading-5")
+    QUESTION_SEVENTH = (By.ID, "accordion__heading-6")
+    QUESTION_EIGHTH = (By.ID, "accordion__heading-7")
+    ANSWER_FIRST = (By.XPATH, "//div[@id='accordion__panel-0']/p")
+    ANSWER_SECOND = (By.XPATH, "//div[@id='accordion__panel-1']/p")
+    ANSWER_THIRD = (By.XPATH, "//div[@id='accordion__panel-2']/p")
+    ANSWER_FOURTH = (By.XPATH, "//div[@id='accordion__panel-3']/p")
+    ANSWER_FIFTH = (By.XPATH, "//div[@id='accordion__panel-4']/p")
+    ANSWER_SIXTH = (By.XPATH, "//div[@id='accordion__panel-5']/p")
+    ANSWER_SEVENTH = (By.XPATH, "//div[@id='accordion__panel-6']/p")
+    ANSWER_EIGHTH = (By.XPATH, "//div[@id='accordion__panel-7']/p")
+    COOKIE_CLOSE_BUTTON = (By.ID, "rcc-confirm-button")
