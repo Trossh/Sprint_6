@@ -12,7 +12,9 @@ class BasePage:
     @step("Открыть страницу: {url}")
     def navigate(self, url):
         self.driver.get(url)
-        assert self.driver.current_url == url, "Не удалось перейти на нужную страницу"
+        current = self.driver.current_url.rstrip('/')
+        expected = url.rstrip('/')
+        assert current == expected, f"Ожидался {expected}, получили {current}"
 
     @step("Найти элемент: {locator}")
     def find_element(self, locator, timeout=10):
@@ -64,4 +66,11 @@ class BasePage:
                 return window
         return None
 
+    @step("Общий метод для открытия вопроса")
+    def open_question(self, locator):
+        self.wait_for_element_visibility(locator)
+        question = self.find_element(locator)
+        self.scroll_to_element(question)
+        self.wait_for_element_visibility(locator, timeout=5)
+        self.driver.execute_script("arguments[0].click();", question)
 

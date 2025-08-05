@@ -13,15 +13,16 @@ class TestClickLogo:
         page.yandex_logo_click()
         page.wait_for_new_window()
         page.switch_to_new_window()
-        page.wait_for_url(URL_dzen)
-        assert driver.current_url == URL_dzen, f"Неверный URL: {driver.current_url}"
+        page.wait_for_url(URL_DZEN)
+        assert driver.current_url == URL_DZEN, f"Неверный URL: {driver.current_url}"
 
     @step("Проверка нажатия логотива Скутера")
     def test_click_logo_scooter(self,driver):
         page = MainPage(driver)
         page.navigate(URL)
         page.login_top_button_click()
-        page.wait_for_url(URL_forma)
+        page.wait_for_url(URL_ORDER)
         page.scooter_logo_click()
         page.wait_for_url(URL)
-        assert driver.current_url == URL , f"Неверный URL: {driver.current_url}"
+        assert driver.current_url.rstrip('/') == URL.rstrip('/'), \
+            f"Неверный URL. Ожидался {URL}, получен {driver.current_url}"

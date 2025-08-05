@@ -16,10 +16,11 @@ class MainPage(BasePage):
     def open_page(self):
         self.navigate(self.base_url)
 
+
     @step("Ожидает, пока URL станет равным ожидаемому значению")
     def wait_for_url(self, expected_url, timeout=15):
         WebDriverWait(self.driver, timeout).until(
-            EC.url_to_be(expected_url)
+            lambda d: d.current_url.rstrip('/') == expected_url.rstrip('/')
         )
 
     @step("Закрывает куки-баннер, если он отображается")
@@ -45,110 +46,53 @@ class MainPage(BasePage):
         self.scroll_to_element(questions_block)
         self.wait_for_element_visibility(LocatorsMainForm.QUESTIONS_BLOCK)
 
+    @step("Открываем вопрос {question_number}")
+    def open_question_number(self, question_number):
+        match question_number:
+            case 1:
+                self.open_question(LocatorsMainForm.QUESTION_FIRST)
+            case 2:
+                self.open_question(LocatorsMainForm.QUESTION_SECOND)
+            case 3:
+                self.open_question(LocatorsMainForm.QUESTION_THIRD)
+            case 4:
+                self.open_question(LocatorsMainForm.QUESTION_FOURTH)
+            case 5:
+                self.open_question(LocatorsMainForm.QUESTION_FIFTH)
+            case 6:
+                self.open_question(LocatorsMainForm.QUESTION_SIXTH)
+            case 7:
+                self.open_question(LocatorsMainForm.QUESTION_SEVENTH)
+            case 8:
+                self.open_question(LocatorsMainForm.QUESTION_EIGHTH)
 
-    @step("Открываем первый вопрос")
-    def open_first_question(self):
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_FIRST)
-        question = self.find_element(LocatorsMainForm.QUESTION_FIRST)
-        self.scroll_to_element(question)
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_FIRST, timeout=5)
-        self.driver.execute_script("arguments[0].click();", question)
-
-    @step("Получаем текст ответа на первый вопрос")
-    def get_first_answer_text(self):
-        self.wait_for_element_visibility(LocatorsMainForm.ANSWER_FIRST)
-        return self.find_element(LocatorsMainForm.ANSWER_FIRST).text
-
-    @step("Открываем второй вопрос")
-    def open_second_question(self):
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_SECOND)
-        question = self.find_element(LocatorsMainForm.QUESTION_SECOND)
-        self.scroll_to_element(question)
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_SECOND, timeout=5)
-        self.driver.execute_script("arguments[0].click();", question)
-
-    @step("Получаем текст второго вопроса")
-    def get_second_answer_text(self):
-        self.wait_for_element_visibility(LocatorsMainForm.ANSWER_SECOND)
-        return self.find_element(LocatorsMainForm.ANSWER_SECOND).text
-
-    @step("Открываем третий вопрос")
-    def open_third_question(self):
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_THIRD)
-        question = self.find_element(LocatorsMainForm.QUESTION_THIRD)
-        self.scroll_to_element(question)
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_THIRD, timeout=5)
-        self.driver.execute_script("arguments[0].click();", question)
-
-    @step("Получаем текст третьего вопроса")
-    def get_third_answer_text(self):
-        self.wait_for_element_visibility(LocatorsMainForm.ANSWER_THIRD)
-        return self.find_element(LocatorsMainForm.ANSWER_THIRD).text
-
-    @step("Открываем четвертый вопрос")
-    def open_fourth_question(self):
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_FOURTH)
-        question = self.find_element(LocatorsMainForm.QUESTION_FOURTH)
-        self.scroll_to_element(question)
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_FOURTH, timeout=5)
-        self.driver.execute_script("arguments[0].click();", question)
-
-    @step("Получаем текст четвертого вопроса")
-    def get_fourth_answer_text(self):
-        self.wait_for_element_visibility(LocatorsMainForm.ANSWER_FOURTH)
-        return self.find_element(LocatorsMainForm.ANSWER_FOURTH).text
-
-    @step("Открываем пятый вопрос")
-    def open_fifth_question(self):
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_FIFTH)
-        question = self.find_element(LocatorsMainForm.QUESTION_FIFTH)
-        self.scroll_to_element(question)
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_FIFTH, timeout=5)
-        self.driver.execute_script("arguments[0].click();", question)
-
-    @step("Получаем текст пятого вопроса")
-    def get_fifth_answer_text(self):
-        self.wait_for_element_visibility(LocatorsMainForm.ANSWER_FIFTH)
-        return self.find_element(LocatorsMainForm.ANSWER_FIFTH).text
-
-    @step("Открываем шестой вопрос")
-    def open_sixth_question(self):
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_SIXTH)
-        question = self.find_element(LocatorsMainForm.QUESTION_SIXTH)
-        self.scroll_to_element(question)
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_SIXTH, timeout=5)
-        self.driver.execute_script("arguments[0].click();", question)
-
-    @step("Получаем текст шестого вопроса")
-    def get_sixth_answer_text(self):
-        self.wait_for_element_visibility(LocatorsMainForm.ANSWER_SIXTH)
-        return self.find_element(LocatorsMainForm.ANSWER_SIXTH).text
-
-    @step("Открываем седьмой вопрос")
-    def open_seventh_question(self):
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_SEVENTH)
-        question = self.find_element(LocatorsMainForm.QUESTION_SEVENTH)
-        self.scroll_to_element(question)
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_SEVENTH, timeout=5)
-        self.driver.execute_script("arguments[0].click();", question)
-
-    @step("Получаем текст седьмого вопроса")
-    def get_seventh_answer_text(self):
-        self.wait_for_element_visibility(LocatorsMainForm.ANSWER_SEVENTH)
-        return self.find_element(LocatorsMainForm.ANSWER_SEVENTH).text
-
-    @step("Открываем восьмой вопрос")
-    def open_eighth_question(self):
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_EIGHTH)
-        question = self.find_element(LocatorsMainForm.QUESTION_EIGHTH)
-        self.scroll_to_element(question)
-        self.wait_for_element_visibility(LocatorsMainForm.QUESTION_EIGHTH, timeout=5)
-        self.driver.execute_script("arguments[0].click();", question)
-
-    @step("Получаем текст восьмого вопроса")
-    def get_eighth_answer_text(self):
-        self.wait_for_element_visibility(LocatorsMainForm.ANSWER_EIGHTH)
-        return self.find_element(LocatorsMainForm.ANSWER_EIGHTH).text
+    @step("Получаем текст ответа на вопрос {question_number}")
+    def get_answer_text(self, question_number):
+        match question_number:
+            case 1:
+                self.wait_for_element_visibility(LocatorsMainForm.ANSWER_FIRST)
+                return self.find_element(LocatorsMainForm.ANSWER_FIRST).text
+            case 2:
+                self.wait_for_element_visibility(LocatorsMainForm.ANSWER_SECOND)
+                return self.find_element(LocatorsMainForm.ANSWER_SECOND).text
+            case 3:
+                self.wait_for_element_visibility(LocatorsMainForm.ANSWER_THIRD)
+                return self.find_element(LocatorsMainForm.ANSWER_THIRD).text
+            case 4:
+                self.wait_for_element_visibility(LocatorsMainForm.ANSWER_FOURTH)
+                return self.find_element(LocatorsMainForm.ANSWER_FOURTH).text
+            case 5:
+                self.wait_for_element_visibility(LocatorsMainForm.ANSWER_FIFTH)
+                return self.find_element(LocatorsMainForm.ANSWER_FIFTH).text
+            case 6:
+                self.wait_for_element_visibility(LocatorsMainForm.ANSWER_SIXTH)
+                return self.find_element(LocatorsMainForm.ANSWER_SIXTH).text
+            case 7:
+                self.wait_for_element_visibility(LocatorsMainForm.ANSWER_SEVENTH)
+                return self.find_element(LocatorsMainForm.ANSWER_SEVENTH).text
+            case 8:
+                self.wait_for_element_visibility(LocatorsMainForm.ANSWER_EIGHTH)
+                return self.find_element(LocatorsMainForm.ANSWER_EIGHTH).text
 
     @step("Клик верхней кнопки Заказать")
     def login_top_button_click(self):

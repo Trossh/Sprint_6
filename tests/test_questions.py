@@ -7,47 +7,47 @@ from allure import step
 
 class TestQuestions:
     @step("Проверка первого вопроса-ответа")
-    def test_questions_one(self,driver):
+    def test_questions_one(self, driver):
         page = MainPage(driver)
         page.navigate(URL)
         page.cookie_close_button()
         page.scroll_to_questions_block()
-        page.open_first_question()
+        page.open_question_number(1)
         expected_text = first_questions
-        actual_text = page.get_first_answer_text()
+        actual_text = page.get_answer_text(1)
         assert expected_text in actual_text, f"Текст не совпадает: {actual_text}"
 
     @step("Проверка второго вопроса-ответа")
-    def test_questions_second(self,driver):
+    def test_questions_second(self, driver):
         page = MainPage(driver)
         page.navigate(URL)
         page.cookie_close_button()
         page.scroll_to_questions_block()
-        page.open_second_question()
+        page.open_question_number(2)
         expected_text = second_questions
-        actual_text = page.get_second_answer_text()
+        actual_text = page.get_answer_text(2)
         assert expected_text in actual_text, f"Текст не совпадает: {actual_text}"
 
     @step("Проверка третьего вопроса-ответа")
-    def test_questions_third(self,driver):
+    def test_questions_third(self, driver):
         page = MainPage(driver)
         page.navigate(URL)
         page.cookie_close_button()
         page.scroll_to_questions_block()
-        page.open_third_question()
+        page.open_question_number(3)
         expected_text = third_questions
-        actual_text = page.get_third_answer_text()
+        actual_text = page.get_answer_text(3)
         assert expected_text in actual_text, f"Текст не совпадает: {actual_text}"
 
     @step("Проверка четвертого вопроса-ответа")
-    def test_questions_fourth(self,driver):
+    def test_questions_fourth(self, driver):
         page = MainPage(driver)
         page.navigate(URL)
         page.cookie_close_button()
         page.scroll_to_questions_block()
-        page.open_fourth_question()
+        page.open_question_number(4)
         expected_text = fourth_questions
-        actual_text = page.get_fourth_answer_text()
+        actual_text = page.get_answer_text(4)
         assert expected_text in actual_text, f"Текст не совпадает: {actual_text}"
 
     @step("Проверка пятого вопроса-ответа")
@@ -56,9 +56,9 @@ class TestQuestions:
         page.navigate(URL)
         page.cookie_close_button()
         page.scroll_to_questions_block()
-        page.open_fifth_question()
+        page.open_question_number(5)
         expected_text = fifth_questions
-        actual_text = page.get_fifth_answer_text()
+        actual_text = page.get_answer_text(5)
         assert expected_text in actual_text, f"Текст не совпадает: {actual_text}"
 
     @step("Проверка шестого вопроса-ответа")
@@ -67,9 +67,9 @@ class TestQuestions:
         page.navigate(URL)
         page.cookie_close_button()
         page.scroll_to_questions_block()
-        page.open_sixth_question()
+        page.open_question_number(6)
         expected_text = sixth_questions
-        actual_text = page.get_sixth_answer_text()
+        actual_text = page.get_answer_text(6)
         assert expected_text in actual_text, f"Текст не совпадает: {actual_text}"
 
     @step("Проверка седьмого вопроса-ответа")
@@ -78,9 +78,9 @@ class TestQuestions:
         page.navigate(URL)
         page.cookie_close_button()
         page.scroll_to_questions_block()
-        page.open_seventh_question()
+        page.open_question_number(7)
         expected_text = seventh_questions
-        actual_text = page.get_seventh_answer_text()
+        actual_text = page.get_answer_text(7)
         assert expected_text in actual_text, f"Текст не совпадает: {actual_text}"
 
     @step("Проверка восьмого вопроса-ответа")
@@ -89,7 +89,7 @@ class TestQuestions:
         page.navigate(URL)
         page.cookie_close_button()
         page.scroll_to_questions_block()
-        page.open_eighth_question()
+        page.open_question_number(8)
         expected_text = eighth_questions
-        actual_text = page.get_eighth_answer_text()
+        actual_text = page.get_answer_text(8)
         assert expected_text in actual_text, f"Текст не совпадает: {actual_text}"
